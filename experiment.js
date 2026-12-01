@@ -13,9 +13,9 @@ const colours = ["red", "blue", "green", "yellow"];
 
 const responseKeys = ["d", "f", "j", "k"];
 
-const congruentRepetitions = 12;
+const congruentRepetitions = 3;
 
-const incongruentRepetitions = 4;
+const incongruentRepetitions = 1;
 
 // trial counters
 let congruentCount = 0;
@@ -56,3 +56,10 @@ console.log("Total trials:", timeline.length);
 console.log("Congruent trials:", congruentCount);
 console.log("Incongruent trials:", incongruentCount);
 console.log("Total trials:", timeline.length);
+
+const randomizedTimeline = jsPsych.randomization.shuffle(timeline);
+
+console.table(randomizedTimeline);
+console.log("Randomized trials:", randomizedTimeline.length);
+
+jsPsych.run(randomizedTimeline);
