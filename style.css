@@ -1,0 +1,12 @@
+#experiment {
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stimulus {
+    font-size: 64px;
+    font-weight: bold;
+    color: red;
+}
