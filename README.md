@@ -1,0 +1,3 @@
+This is a stroop test, litewally the most replicated psych experiment of all time. Litewally. 
+If you know you know
+if you don't, well...
