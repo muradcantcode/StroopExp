@@ -11,14 +11,23 @@ const jsPsych = initJsPsych({
 
 const colours = ["red", "blue", "green", "yellow"];
 
-const keyMapping = {
-    red: "d",
-    blue: "f",
-    green: "j",
-    yellow: "k"
+const keyboardConfigurations = {
+    letters: {
+        red: "d",
+        blue: "f",
+        green: "j",
+        yellow: "k"
+    },
+
+    arrows: {
+        red: "ArrowUp",
+        blue: "ArrowLeft",
+        green: "ArrowDown",
+        yellow: "ArrowRight"
+    }
 };
 
-const responseKeys = Object.values(keyMapping);
+let selectedConfiguration = "letters";
 
 const mappingHTML = `
     <div class="response-mapping">
