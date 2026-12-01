@@ -10,3 +10,15 @@
     font-weight: bold;
     color: red;
 }
+.response-mapping {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 18px;
+    color: #333333;
+    margin-top: 40px;
+}
+
+.response-mapping span {
+    padding: 10px;
+}
