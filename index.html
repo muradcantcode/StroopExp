@@ -4,22 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Stroop Experiment</title>
+
+    <script src="https://unpkg.com/jspsych@8.3.0"></script>
+
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Stroop Experiment</h1>
+    <div id="experiment"></div>
 
-    <p>Identify the ink colour of the word, ignoring its meaning.</p>
-
-    <div id="experiment">
-        <div class="stimulus">RED</div>
-    </div>
- 
     <script src="experiment.js"></script>
-
-
 </body>
 
 </html>
