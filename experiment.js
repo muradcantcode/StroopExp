@@ -1,4 +1,3 @@
-
 const jsPsych = initJsPsych({
     display_element: "experiment",
 
@@ -7,27 +6,53 @@ const jsPsych = initJsPsych({
     }
 });
 
-const firstTrial = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div class="stimulus" style="color: red;">RED</div>',
-    choices: ["d", "f", "j", "k"],
-    response_ends_trial: true
-};
+// globally defined (outside of variables)
+// in case I want to change later
 
-const secondTrial = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div class="stimulus" style="color: blue;">GREEN</div>',
-    choices: ["d", "f", "j", "k"],
-    response_ends_trial: true
-};
+const colours = ["red", "blue", "green", "yellow"];
 
-const thirdTrial = {
-    type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div class="stimulus" style="color: green;">GREEN</div>',
-    choices: ["d", "f", "j", "k"],
-    response_ends_trial: true
-};
+const responseKeys = ["d", "f", "j", "k"];
 
-const timeline = [firstTrial, secondTrial, thirdTrial];
+const congruentRepetitions = 12;
 
-jsPsych.run(timeline);
+const incongruentRepetitions = 4;
+
+// trial counters
+let congruentCount = 0;
+let incongruentCount = 0;
+
+function createTrial(word, ink) {
+    return {
+        type: jsPsychHtmlKeyboardResponse,
+        stimulus: `<div class="stimulus" style="color: ${ink};">${word.toUpperCase()}</div>`,
+        choices: responseKeys,
+        response_ends_trial: true
+    };
+}
+
+const timeline = [];
+
+for (const word of colours) {
+    for (const ink of colours) {
+
+        let repetitions;
+
+        if (word === ink) {
+            repetitions = congruentRepetitions;
+        congruentCount += repetitions;
+        } else {
+            repetitions = incongruentRepetitions;
+            incongruentCount += repetitions;
+        }
+
+        for (let i = 0; i < repetitions; i++) {
+            timeline.push(createTrial(word, ink));
+        }
+    }
+}
+
+console.table(timeline);
+console.log("Total trials:", timeline.length);
+console.log("Congruent trials:", congruentCount);
+console.log("Incongruent trials:", incongruentCount);
+console.log("Total trials:", timeline.length);
