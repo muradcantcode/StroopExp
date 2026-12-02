@@ -29,14 +29,57 @@ const keyboardConfigurations = {
 
 let selectedConfiguration = "letters";
 
-const mappingHTML = `
-    <div class="response-mapping">
-        <span>${keyMapping.red.toUpperCase()} = Red</span>
-        <span>${keyMapping.blue.toUpperCase()} = Blue</span>
-        <span>${keyMapping.green.toUpperCase()} = Green</span>
-        <span>${keyMapping.yellow.toUpperCase()} = Yellow</span>
-    </div>
-`;
+function getKeyMapping() {
+    return keyboardConfigurations[selectedConfiguration];
+}
+
+function getResponseKeys() {
+    return Object.values(getKeyMapping());
+}
+
+const keyLabels = {
+    d: "D",
+    f: "F",
+    j: "J",
+    k: "K",
+
+    ArrowUp: "↑",
+    ArrowDown: "↓",
+    ArrowLeft: "←",
+    ArrowRight: "→"
+};
+
+
+function getMappingHTML() {
+
+    const keyMapping = getKeyMapping();
+
+    let html = `<div class="response-mapping ${selectedConfiguration}">`;
+
+    for (const colour of colours) {
+
+        const key = keyMapping[colour];
+
+        const label = keyLabels[key];
+
+        html += `
+            <div class="response-option ${colour}">
+                <div class="colour-circle"
+                     style="background-color: ${colour};">
+                </div>
+
+                <div class="key-label">
+                    ${label}
+                </div>
+            </div>
+        `;
+    }
+
+    html += `</div>`;
+
+    return html;
+}
+
 
 const congruentRepetitions = 3;
 
@@ -46,24 +89,54 @@ const incongruentRepetitions = 1;
 let congruentCount = 0;
 let incongruentCount = 0;
 
+const configurationSelection = {
+    type: jsPsychHtmlButtonResponse,
+
+    stimulus: `
+        <h1>Select your keyboard configuration duuuude</h1>
+
+        <p>Choose the response layout you find most comfortable or nah.</p>
+    `,
+
+    choices: [
+        "Letter keys (D, F, J, K)",
+        "Arrow keys (↑, ↓, ←, →)"
+    ],
+
+    on_finish: function(data) {
+
+        if (data.response === 0) {
+            selectedConfiguration = "letters";
+        } else if (data.response === 1) {
+            selectedConfiguration = "arrows";
+        }
+
+        console.log("Selected configuration:", selectedConfiguration);
+    }
+};
+
+
+
 const instructions = {
     type: jsPsychHtmlKeyboardResponse,
 
-    stimulus: `
-        <h1>Stroop Task Duuuude</h1>
+    stimulus: function() {
+        return `
+            <h1>Stroop Task Duuuude</h1>
 
-        <p>You are gonna see a bunch of words with colours appear fam.</p>
+            <p>You are gonna see a bunch of words with colours appear fam.</p>
 
-        <p>make sure you select the colour of the word not the word of the colour stupid.</p>
+            <p>make sure you select the colour of the word not the word of the colour stupid.</p>
 
-        <div class="stimulus" style="color: blue;">RED</div>
+            <div class="stimulus" style="color: blue;">RED</div>
 
-        <p>This example, you should select blue not red, two twos.</p>
+            <p>This example, you should select blue not red, two twos.</p>
 
-        ${mappingHTML}
+            ${getMappingHTML()}
 
-        <p>Press SPACE to begin.</p>
-    `,
+            <p>Press SPACE to begin.</p>
+        `;
+    },
 
     choices: [" "],
 
@@ -74,9 +147,9 @@ function createTrial(word, ink) {
     return {
         type: jsPsychHtmlKeyboardResponse,
         stimulus: `<div class="stimulus" style="color: ${ink};">${word.toUpperCase()}</div>`,
-        choices: responseKeys,
+        choices: getResponseKeys,
         response_ends_trial: true,
-        prompt: mappingHTML,
+        prompt: getMappingHTML,
     };
 }
 
@@ -112,6 +185,10 @@ const randomizedTimeline = jsPsych.randomization.shuffle(timeline);
 console.table(randomizedTimeline);
 console.log("Randomized trials:", randomizedTimeline.length);
 
-const fullTimeline = [instructions, ...randomizedTimeline];
+const fullTimeline = [
+    configurationSelection,
+    instructions,
+    ...randomizedTimeline
+];
 
 jsPsych.run(fullTimeline);

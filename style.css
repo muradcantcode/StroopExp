@@ -1,24 +1,58 @@
-#experiment {
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
-.stimulus {
-    font-size: 64px;
-    font-weight: bold;
-    color: red;
-}
 .response-mapping {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    font-size: 18px;
-    color: #333333;
-    margin-top: 40px;
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    margin: 0;
 }
 
-.response-mapping span {
-    padding: 10px;
+.response-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.colour-circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #aaaaaa;
+}
+
+.key-label {
+    font-size: 11px;
+    color: #555555;
+}
+
+.response-mapping.letters {
+    display: flex;
+    gap: 12px;
+}
+
+.response-mapping.arrows {
+    display: grid;
+    grid-template-columns: repeat(3, 18px);
+    grid-template-rows: repeat(2, auto);
+    gap: 4px;
+}
+
+.arrows .red {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.arrows .blue {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.arrows .green {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.arrows .yellow {
+    grid-column: 3;
+    grid-row: 2;
 }
