@@ -86,9 +86,9 @@ function getMappingHTML() {
 }
 
 
-const congruentRepetitions = 3;
+const congruentRepetitions = 12;
 
-const incongruentRepetitions = 1;
+const incongruentRepetitions = 4;
 
 // trial counters
 let congruentCount = 0;
@@ -213,10 +213,94 @@ const randomizedTimeline = jsPsych.randomization.shuffle(timeline);
 console.table(randomizedTimeline);
 console.log("Randomized trials:", randomizedTimeline.length);
 
+function getStroopData() {
+
+    const rows = jsPsych.data.get()
+        .filter({task: "stroop"})
+        .values();
+
+    return rows.map(function(row) {
+        return {
+            trial_number: row.trial_number,
+            word: row.word,
+            ink_colour: row.ink_colour,
+            condition: row.condition,
+            key_pressed: row.key_pressed,
+            correct: row.correct,
+            rt: row.rt,
+            keyboard_configuration: row.keyboard_configuration
+        };
+    });
+}
+
+function convertToCSV(rows) {
+
+    const headers = Object.keys(rows[0]);
+
+    const csvRows = [headers.join(",")];
+
+    for (const row of rows) {
+
+        const values = headers.map(function(header) {
+            return row[header];
+        });
+
+        csvRows.push(values.join(","));
+    }
+
+    return csvRows.join("\n");
+}
+
+function downloadCSV() {
+
+    const rows = getStroopData();
+
+    const csv = convertToCSV(rows);
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "stroop_results.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 1000);
+}
+
+const completionScreen = {
+    type: jsPsychHtmlButtonResponse,
+
+    stimulus: `
+        <h1>You are done duuuude</h1>
+
+        <p>Click the button below to download your results. If you feel like it I guess....</p>
+    `,
+
+    choices: ["Download CSV"],
+
+    on_finish: function() {
+        downloadCSV();
+    }
+};
+
 const fullTimeline = [
     configurationSelection,
     instructions,
-    ...randomizedTimeline
+    ...randomizedTimeline,
+    completionScreen
 ];
 
 jsPsych.run(fullTimeline);
