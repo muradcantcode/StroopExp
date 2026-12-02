@@ -2,7 +2,12 @@ const jsPsych = initJsPsych({
     display_element: "experiment",
 
     on_finish: function() {
-        console.table(jsPsych.data.get().values());
+
+        const stroopData = jsPsych.data.get()
+            .filter({task: "stroop"});
+
+        console.table(stroopData.values());
+
     }
 });
 
@@ -143,6 +148,8 @@ const instructions = {
     response_ends_trial: true
 };
 
+let trialNumber = 0;
+
 function createTrial(word, ink) {
     return {
         type: jsPsychHtmlKeyboardResponse,
@@ -150,6 +157,27 @@ function createTrial(word, ink) {
         choices: getResponseKeys,
         response_ends_trial: true,
         prompt: getMappingHTML,
+        on_finish: function(data) {
+
+            trialNumber++;
+
+            data.trial_number = trialNumber;
+
+            data.key_pressed = data.response;
+
+            data.keyboard_configuration = selectedConfiguration;
+
+            data.correct = jsPsych.pluginAPI.compareKeys(
+                data.response,
+                getKeyMapping()[ink]
+            );
+        },
+        data: {
+            task: "stroop",
+            word: word.toUpperCase(),
+            ink_colour: ink,
+            condition: word === ink ? "congruent" : "incongruent"
+},
     };
 }
 
